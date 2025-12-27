@@ -14,12 +14,7 @@ class TennisGame1(private val player1Name: String, private val player2Name: Stri
         var score = ""
         var tempScore = 0
         if (m_score1 == m_score2) {
-            when (m_score1) {
-                0 -> score = "Love-All"
-                1 -> score = "Fifteen-All"
-                2 -> score = "Thirty-All"
-                else -> score = "Deuce"
-            }
+            score = equalScore(m_score1)
         } else if (m_score1 >= 4 || m_score2 >= 4) {
             val minusResult = m_score1 - m_score2
             if (minusResult == 1)
@@ -45,6 +40,16 @@ class TennisGame1(private val player1Name: String, private val player2Name: Stri
                     3 -> score += "Forty"
                 }
             }
+        }
+        return score
+    }
+
+    private fun equalScore(mScore: Int): String {
+        val score: String = when (mScore) {
+            0 -> "Love-All"
+            1 -> "Fifteen-All"
+            2 -> "Thirty-All"
+            else -> "Deuce"
         }
         return score
     }
