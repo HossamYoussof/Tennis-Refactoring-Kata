@@ -18,22 +18,29 @@ class TennisGame1(private val player1Name: String, private val player2Name: Stri
         } else if (m_score1 >= 4 || m_score2 >= 4) {
             score = advantageScore(m_score1, m_score2)
         } else {
-            for (i in 1..2) {
-                if (i == 1)
-                    tempScore = m_score1
-                else {
-                    score += "-"
-                    tempScore = m_score2
-                }
-                when (tempScore) {
-                    0 -> score += "Love"
-                    1 -> score += "Fifteen"
-                    2 -> score += "Thirty"
-                    3 -> score += "Forty"
-                }
-            }
+            score = tempScore(tempScore, score)
         }
         return score
+    }
+
+    private fun tempScore(tempScore: Int, score: String): String {
+        var tempScore1 = tempScore
+        var score1 = score
+        for (i in 1..2) {
+            if (i == 1)
+                tempScore1 = m_score1
+            else {
+                score1 += "-"
+                tempScore1 = m_score2
+            }
+            when (tempScore1) {
+                0 -> score1 += "Love"
+                1 -> score1 += "Fifteen"
+                2 -> score1 += "Thirty"
+                3 -> score1 += "Forty"
+            }
+        }
+        return score1
     }
 
     private fun advantageScore(mScore1: Int, mScore2: Int): String {
