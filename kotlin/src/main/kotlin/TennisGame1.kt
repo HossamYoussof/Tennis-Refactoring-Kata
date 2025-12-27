@@ -1,21 +1,21 @@
 class TennisGame1(private val player1Name: String, private val player2Name: String) : TennisGame {
 
-    private var m_score1: Int = 0
-    private var m_score2: Int = 0
+    private var mScore1: Int = 0
+    private var mScore2: Int = 0
 
     override fun wonPoint(playerName: String) {
         if (playerName === "player1")
-            m_score1 += 1
+            mScore1 += 1
         else
-            m_score2 += 1
+            mScore2 += 1
     }
 
     override fun getScore(): String {
         var score = ""
-        score = if (m_score1 == m_score2) {
-            equalScore(m_score1)
-        } else if (m_score1 >= 4 || m_score2 >= 4) {
-            advantageScore(m_score1, m_score2)
+        score = if (mScore1 == mScore2) {
+            equalScore(mScore1)
+        } else if (mScore1 >= 4 || mScore2 >= 4) {
+            advantageScore(mScore1, mScore2)
         } else {
             tempScore(score)
         }
@@ -27,10 +27,10 @@ class TennisGame1(private val player1Name: String, private val player2Name: Stri
         var score1 = score
         for (i in 1..2) {
             if (i == 1)
-                tempScore1 = m_score1
+                tempScore1 = mScore1
             else {
                 score1 += "-"
-                tempScore1 = m_score2
+                tempScore1 = mScore2
             }
             when (tempScore1) {
                 0 -> score1 += "Love"
