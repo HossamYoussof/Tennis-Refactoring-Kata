@@ -12,19 +12,18 @@ class TennisGame1(private val player1Name: String, private val player2Name: Stri
 
     override fun getScore(): String {
         var score = ""
-        var tempScore = 0
         score = if (m_score1 == m_score2) {
             equalScore(m_score1)
         } else if (m_score1 >= 4 || m_score2 >= 4) {
             advantageScore(m_score1, m_score2)
         } else {
-            tempScore(tempScore, score)
+            tempScore(score)
         }
         return score
     }
 
-    private fun tempScore(tempScore: Int, score: String): String {
-        var tempScore1 = tempScore
+    private fun tempScore(score: String): String {
+        var tempScore1: Int
         var score1 = score
         for (i in 1..2) {
             if (i == 1)
